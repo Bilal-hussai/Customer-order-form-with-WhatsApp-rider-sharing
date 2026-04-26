@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haq's Order Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body {
+  font-family: 'Inter', sans-serif;
+  background:#f7f3ef;
+  padding:20px;
+}
+.container {
+  max-width:600px;
+  margin:auto;
+  background:#fff;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+h2 {
+  margin-bottom:15px;
+  font-weight:600;
+}
+input, textarea {
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #ddd;
+  font-size:14px;
+}
+input:focus, textarea:focus {
+  border-color:#000;
+  outline:none;
+}
+button {
+  padding:14px;
+  margin:6px 0;
+  width:100%;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  background:#000;
+  color:#fff;
+  transition:0.25s ease;
+}
+button:hover {
+  box-shadow:0 0 12px rgba(0,0,0,0.35);
+  transform:translateY(-1px);
+}
+iframe {
+  width:100%;
+  height:200px;
+  margin-top:10px;
+  border-radius:10px;
+  border:none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Haq's Delivery Form</h2>
+
+<input type="text" id="name" placeholder="Customer Name">
+<input type="text" id="whatsapp" placeholder="WhatsApp Number">
+<textarea id="order" placeholder="Order Details (each item in new line)"></textarea>
+
+<textarea id="address" placeholder="Full Address"></textarea>
+<input type="text" id="map" placeholder="Google Map Link">
+<input type="number" id="charges" placeholder="Delivery Charges (Rs)">
+
+<iframe id="mapPreview"></iframe>
+
+<button onclick="sendOrder('923165728674','Waqas Rider')">Send to Waqas Rider</button>
+<button onclick="sendOrder('923414947557','Harder Ali Rider')">Send to Harder Ali</button>
+<button onclick="sendOrder('923000000000','Bilal Rider')">Send to Bilal</button>
+
+</div>
+
+<script>
+const inputs = document.querySelectorAll('input, textarea');
+inputs.forEach((el, index) => {
+  el.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (inputs[index + 1]) inputs[index + 1].focus();
+    }
+  });
+});
+
+document.getElementById('map').addEventListener('input', function() {
+  document.getElementById('mapPreview').src = this.value;
+});
+
+function sendOrder(number, riderName) {
+  let name = document.getElementById('name').value;
+  let whatsapp = document.getElementById('whatsapp').value;
+  let order = document.getElementById('order').value;
+  let address = document.getElementById('address').value;
+  let map = document.getElementById('map').value;
+  let charges = document.getElementById('charges').value;
+
+  let message = `🚚 *NEW DELIVERY ORDER*\n\n👤 Customer Name:\n${name}\n\n📱 Contact Number:\n${whatsapp}\n\n🛒 Order Items:\n${order}\n\n📍 Delivery Address:\n${address}\n\n🗺 Location:\n${map}\n\n💰 Delivery Charges:\nRs ${charges}\n\n━━━━━━━━━━━━━━\nAssigned Rider: ${riderName}`;
+
+  let url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
